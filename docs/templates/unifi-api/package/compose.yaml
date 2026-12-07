@@ -1,0 +1,28 @@
+name: iop-unifi-public
+services:
+  bridge:
+    build: .
+    command: ["--bind", "0.0.0.0", "--port", "8080", "--origin", "${UNIFI_ORIGIN:?set HTTPS console origin}", "--site-id", "${UNIFI_SITE_ID:?set site UUID}", "--key-file", "/run/secrets/unifi_key", "--token-file", "/run/secrets/bridge_token", "--state", "/state/snapshot.json", "--grafana-url", "${GRAFANA_URL:?set Grafana public URL}", "--image-proxy-uid", "${INFINITY_UID:-iop-unifi-public}"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    ports: ["127.0.0.1:18081:8080"]
+    volumes: ["state:/state"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    secrets: [unifi_key, bridge_token]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+secrets:
+  unifi_key:
+    file: ./secrets/unifi.key
+  bridge_token:
+    file: ./secrets/bridge.token
+volumes:
+  state:

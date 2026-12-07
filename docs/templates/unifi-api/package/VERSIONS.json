@@ -1,0 +1,18 @@
+{
+  "status": "candidate-not-published",
+  "layoutRevision": "rc2",
+  "layoutBrowserWidths": [1440, 900, 600],
+  "layoutTestsSyntheticOnly": true,
+  "validatedAt": "2026-12-07",
+  "testedPlatform": "linux/amd64",
+  "pythonVersion": "3.12.16",
+  "pythonBaseIndex": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "pythonBaseTestedManifest": "sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+  "grafanaVersion": "13.1.6",
+  "grafanaReference": "grafana/grafana@sha256:d8276d620291d3aaae3e31dde6d63e6807afee49825f04e8aa7392bbe024216f",
+  "infinityVersion": "4.1.8",
+  "infinityArchiveSHA256": "e637e1d8e4a5245e4d0ae6a9f5ff26e3aeedb9a0fad994ea43fe24bfb3f3ffcb",
+  "dockerEngineVersion": "29.7.2",
+  "composeVersion": "5.4.0",
+  "compatibilityLimit": "Other CPU architectures, console/API versions and local supplements require their own validation. Digests are reproducibility references, not a vulnerability-free guarantee."
+}

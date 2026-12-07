@@ -1,0 +1,16 @@
+# Grafana provisioning EXAMPLE; set base URL and UID for your isolated instance.
+# IOP_BRIDGE_AUTH is an environment variable in the Grafana process, containing
+# "Bearer <your bridge token>". Never commit its value.
+apiVersion: 1
+datasources:
+  - name: IOP UniFi API
+    uid: iop-unifi-public
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: http://bridge:8080
+    jsonData:
+      allowedHosts:
+        - http://bridge:8080
+      httpHeaderName1: Authorization
+    secureJsonData:
+      httpHeaderValue1: $IOP_BRIDGE_AUTH

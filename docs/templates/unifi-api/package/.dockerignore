@@ -1,0 +1,6 @@
+secrets
+state
+.env
+__pycache__
+*.zip
+tests

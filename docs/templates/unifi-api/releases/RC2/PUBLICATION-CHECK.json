@@ -1,0 +1,15 @@
+{
+  "release": "RC2",
+  "zipSHA256": "21a36faefbc3aa1ce448c8c3f96f537937c0788113c34d1d1fb4c0a084cc2135",
+  "zipMembers": 18,
+  "zipCRC": true,
+  "memberSHA256": true,
+  "sourceMatchesValidatedArchive": true,
+  "sourceFilesScanned": 19,
+  "privateIndicatorsFound": 0,
+  "reviewedSyntheticMatch": "u:p URL on reserved .invalid host in origin-rejection test only",
+  "scope": "Allowlisted public sources and archive members only; not a universal secret-detection guarantee",
+  "credentialsRead": false,
+  "productionAccessed": false,
+  "published": false
+}
